@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>Тапок — кликер</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: #0b0f14;
+    --bg2: #111823;
+    --card: rgba(255, 255, 255, .055);
+    --card-strong: rgba(255, 255, 255, .09);
+    --line: rgba(255, 255, 255, .09);
+    --text: #eef4f1;
+    --muted: #8fa3a0;
+    --mint: #7cffb2;
+    --mint-dark: #1f8f5e;
+    --gold: #ffd166;
+    --pink: #ff86b8;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  body {
+    min-height: 100svh;
+    background:
+      radial-gradient(1200px 700px at 50% -10%, rgba(124, 255, 178, .16), transparent 60%),
+      radial-gradient(900px 600px at 110% 40%, rgba(255, 134, 184, .10), transparent 60%),
+      linear-gradient(180deg, var(--bg), var(--bg2));
+    background-attachment: fixed;
+  }
+
+  .app {
+    width: min(100%, 480px);
+    margin: 0 auto;
+    padding: max(14px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  }
+
+  /* ---------- шапка ---------- */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .hi {
+    font-size: 15px;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hi b { color: var(--text); font-weight: 600; }
+
+  .wallet {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: var(--card-strong);
+    border: 1px solid var(--line);
+    font-weight: 700;
+    font-size: 19px;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+    flex-shrink: 0;
+  }
+
+  .wallet .coin { font-size: 18px; }
+
+  /* ---------- герой ---------- */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 0 10px;
+  }
+
+  .per-sec {
+    font-size: 14px;
+    color: var(--mint);
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(124, 255, 178, .08);
+    border: 1px solid rgba(124, 255, 178, .18);
+    margin-bottom: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tap-btn {
+    position: relative;
+    width: clamp(190px, 54vw, 230px);
+    height: clamp(190px, 54vw, 230px);
+    border-radius: 50%;
+    border: 1px solid rgba(124, 255, 178, .35);
+    background:
+      radial-gradient(circle at 35% 30%, rgba(124, 255, 178, .28), transparent 55%),
+      radial-gradient(circle at 70% 75%, rgba(255, 134, 184, .20), transparent 60%),
+      rgba(255, 255, 255, .04);
+    box-shadow:
+      0 0 0 10px rgba(124, 255, 178, .05),
+      0 0 60px rgba(124, 255, 178, .18),
+      inset 0 0 40px rgba(124, 255, 178, .10);
+    cursor: pointer;
+    transition: transform .08s ease, box-shadow .15s ease;
+    touch-action: manipulation;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    outline: none;
+  }
+
+  .tap-btn:active,
+  .tap-btn.pressed {
+    transform: scale(.93);
+    box-shadow:
+      0 0 0 14px rgba(124, 255, 178, .08),
+      0 0 90px rgba(124, 255, 178, .30),
+      inset 0 0 60px rgba(124, 255, 178, .16);
+  }
+
+  .slipper {
+    font-size: clamp(96px, 28vw, 120px);
+    line-height: 1;
+    filter: drop-shadow(0 10px 22px rgba(0, 0, 0, .45));
+    pointer-events: none;
+    transform: rotate(-8deg);
+    transition: transform .1s ease;
+  }
+
+  .tap-btn:active .slipper { transform: rotate(4deg) scale(1.06); }
+
+  .tap-info {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .tap-info b { color: var(--text); }
+
+  .row {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chip b { color: var(--text); }
+
+  /* ---------- магазин ---------- */
+  .section-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 22px 2px 10px;
+  }
+
+  .section-title h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .section-title span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .shop { display: flex; flex-direction: column; gap: 10px; }
+
+  .up {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+
+  .up .ic {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    background: var(--card-strong);
+    border: 1px solid var(--line);
+  }
+
+  .up .txt { flex: 1; min-width: 0; }
+
+  .up .nm {
+    font-size: 14.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .up .lv {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--mint);
+    background: rgba(124, 255, 178, .10);
+    border: 1px solid rgba(124, 255, 178, .22);
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  .up .ds {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .buy {
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 13px;
+    padding: 10px 12px;
+    min-width: 78px;
+    background: linear-gradient(180deg, #8dffbf, #5be39a);
+    color: #06351f;
+    font-weight: 800;
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform .08s ease, opacity .15s ease, filter .15s ease;
+    box-shadow: 0 5px 18px rgba(91, 227, 154, .22);
+  }
+
+  .buy:active { transform: scale(.95); }
+
+  .buy.off {
+    background: var(--card-strong);
+    color: var(--muted);
+    box-shadow: none;
+    opacity: .75;
+  }
+
+  .buy.max {
+    background: var(--card-strong);
+    color: var(--gold);
+  }
+
+  .footer {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .reset {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .reset:active { transform: scale(.96); }
+
+  /* ---------- всплывашки ---------- */
+  #fx {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 50;
+  }
+
+  .float {
+    position: absolute;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--mint);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, .6);
+    will-change: transform, opacity;
+    animation: floatUp .8s ease-out forwards;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @keyframes floatUp {
+    0%   { transform: translate(-50%, -50%) scale(.7); opacity: 0; }
+    15%  { opacity: 1; transform: translate(-50%, -70%) scale(1.08); }
+    100% { transform: translate(-50%, -190%) scale(.95); opacity: 0; }
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: max(22px, env(safe-area-inset-bottom));
+    transform: translate(-50%, 20px);
+    background: rgba(20, 28, 38, .95);
+    border: 1px solid var(--line);
+    color: var(--text);
+    padding: 12px 18px;
+    border-radius: 16px;
+    font-size: 14px;
+    opacity: 0;
+    transition: .25s ease;
+    z-index: 60;
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .float, .toast, .tap-btn, .slipper { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="hi" id="hello">Привет, тапок!</div>
+    <div class="wallet"><span class="coin">🪙</span><span id="coins">0</span></div>
+  </header>
+
+  <section class="hero">
+    <div class="per-sec" id="perSec">+0 монет в секунду</div>
+
+    <button class="tap-btn" id="tapBtn" aria-label="Тапнуть по тапку">
+      <span class="slipper">🩴</span>
+    </button>
+
+    <div class="tap-info">Сила тапа: <b id="tapPower">1</b></div>
+
+    <div class="row">
+      <div class="chip">Тапов: <b id="tapsTotal">0</b></div>
+      <div class="chip">Всего: <b id="earnedTotal">0</b></div>
+    </div>
+  </section>
+
+  <div class="section-title">
+    <h2>Магазин улучшений</h2>
+    <span>тапай → покупай</span>
+  </div>
+
+  <section class="shop" id="shop"></section>
+
+  <div class="footer">
+    <span>Тапок-кликер 🩴</span>
+    <button class="reset" id="resetBtn">Сбросить прогресс</button>
+  </div>
+</div>
+
+<div id="fx"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+  if (tg) {
+    try {
+      tg.ready();
+      tg.expand();
+      if (tg.setHeaderColor) tg.setHeaderColor('#0b0f14');
+      if (tg.setBackgroundColor) tg.setBackgroundColor('#0b0f14');
+      if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
+    } catch (e) {}
+  }
+
+  var SAVE_KEY = 'tapok_miniapp_v1';
+
+  var UPGRADES = [
+    {
+      id: 'power',
+      icon: '👟',
+      name: 'Сила тапка',
+      desc: '+1 монета за тап',
+      base: 15,
+      growth: 1.6,
+      max: 0
+    },
+    {
+      id: 'factory',
+      icon: '🏭',
+      name: 'Тапок-фабрика',
+      desc: '+1 монета в секунду',
+      base: 50,
+      growth: 1.5,
+      max: 0
+    },
+    {
+      id: 'sneakers',
+      icon: '⚡',
+      name: 'Кроссовки скорости',
+      desc: '×1.15 ко всему доходу',
+      base: 250,
+      growth: 3.2,
+      max: 12
+    }
+  ];
+
+  var state = {
+    coins: 0,
+    power: 0,
+    factory: 0,
+    sneakers: 0,
+    tapsTotal: 0,
+    earnedTotal: 0,
+    lastSeen: Date.now()
+  };
+
+  // ---------- загрузка / сохранение ----------
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (raw) {
+        var d = JSON.parse(raw);
+        if (d && typeof d === 'object') {
+          state.coins = num(d.coins, 0);
+          state.power = num(d.power, 0);
+          state.factory = num(d.factory, 0);
+          state.sneakers = num(d.sneakers, 0);
+          state.tapsTotal = num(d.tapsTotal, 0);
+          state.earnedTotal = num(d.earnedTotal, 0);
+        }
+      }
+    } catch (e) {}
+  }
+
+  function num(v, def) {
+    var n = Number(v);
+    return isFinite(n) && n >= 0 ? n : def;
+  }
+
+  function save() {
+    state.lastSeen = Date.now();
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  // ---------- экономика ----------
+
+  function mult() {
+    return 1 + 0.15 * state.sneakers;
+  }
+
+  function tapValue() {
+    return Math.max(1, Math.floor((1 + state.power) * mult()));
+  }
+
+  function perSec() {
+    return state.factory * mult();
+  }
+
+  function priceOf(up) {
+    if (up.max && state[up.id] >= up.max) return Infinity;
+    return Math.ceil(up.base * Math.pow(up.growth, state[up.id]));
+  }
+
+  function fmt(n) {
+    n = Math.floor(n);
+    if (n >= 1e12) return (n / 1e12).toFixed(2).replace(/\.?0+$/, '') + ' трлн';
+    if (n >= 1e9) return (n / 1e9).toFixed(2).replace(/\.?0+$/, '') + ' млрд';
+    if (n >= 1e6) return (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + ' млн';
+    if (n >= 1e5) return (n / 1e3).toFixed(1).replace(/\.?0+$/, '') + ' тыс';
+    return String(n);
+  }
+
+  // ---------- офлайн-доход ----------
+
+  function applyOffline() {
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return 0;
+      var d = JSON.parse(raw);
+      if (!d || !d.lastSeen) return 0;
+      var elapsed = Math.min(Date.now() - d.lastSeen, 2 * 60 * 60 * 1000);
+      if (elapsed < 10000) return 0;
+      var rate = (d.factory || 0) * (1 + 0.15 * (d.sneakers || 0));
+      var gain = Math.floor(elapsed / 1000 * rate);
+      if (gain > 0) {
+        state.coins += gain;
+        state.earnedTotal += gain;
+        save();
+      }
+      return gain;
+    } catch (e) { return 0; }
+  }
+
+  // ---------- интерфейс ----------
+
+  var elCoins = document.getElementById('coins');
+  var elPerSec = document.getElementById('perSec');
+  var elTapPower = document.getElementById('tapPower');
+  var elTaps = document.getElementById('tapsTotal');
+  var elEarned = document.getElementById('earnedTotal');
+  var elHello = document.getElementById('hello');
+  var elShop = document.getElementById('shop');
+  var elFx = document.getElementById('fx');
+  var elToast = document.getElementById('toast');
+  var btnTap = document.getElementById('tapBtn');
+  var btnReset = document.getElementById('resetBtn');
+
+  var cards = {};
+
+  function buildShop() {
+    UPGRADES.forEach(function (up) {
+      var card = document.createElement('div');
+      card.className = 'up';
+
+      var ic = document.createElement('div');
+      ic.className = 'ic';
+      ic.textContent = up.icon;
+
+      var txt = document.createElement('div');
+      txt.className = 'txt';
+
+      var nm = document.createElement('div');
+      nm.className = 'nm';
+      nm.appendChild(document.createTextNode(up.name));
+
+      var lv = document.createElement('span');
+      lv.className = 'lv';
+      nm.appendChild(lv);
+
+      var ds = document.createElement('div');
+      ds.className = 'ds';
+      ds.textContent = up.desc;
+
+      txt.appendChild(nm);
+      txt.appendChild(ds);
+
+      var btn = document.createElement('button');
+      btn.className = 'buy';
+      btn.type = 'button';
+
+      btn.addEventListener('click', function () {
+        buy(up.id);
+      });
+
+      card.appendChild(ic);
+      card.appendChild(txt);
+      card.appendChild(btn);
+
+      elShop.appendChild(card);
+
+      cards[up.id] = { lv: lv, buy: btn, up: up };
+    });
+  }
+
+  function render() {
+    elCoins.textContent = fmt(state.coins);
+    elPerSec.textContent = '+' + fmt(perSec()) + ' монет в секунду';
+    elTapPower.textContent = fmt(tapValue());
+    elTaps.textContent = fmt(state.tapsTotal);
+    elEarned.textContent = fmt(state.earnedTotal);
+
+    UPGRADES.forEach(function (up) {
+      var c = cards[up.id];
+      if (!c) return;
+      var lvl = state[up.id];
+      c.lv.textContent = 'ур. ' + lvl;
+      var p = priceOf(up);
+      if (!isFinite(p)) {
+        c.buy.textContent = 'МАКС';
+        c.buy.className = 'buy max';
+      } else {
+        c.buy.textContent = fmt(p) + ' 🪙';
+        c.buy.className = state.coins >= p ? 'buy' : 'buy off';
+      }
+    });
+  }
+
+  function buy(id) {
+    var up = null;
+    for (var i = 0; i < UPGRADES.length; i++) {
+      if (UPGRADES[i].id === id) up = UPGRADES[i];
+    }
+    if (!up) return;
+
+    var p = priceOf(up);
+    if (!isFinite(p)) {
+      haptic('light');
+      toast('Уже максимум: ' + up.name);
+      return;
+    }
+    if (state.coins < p) {
+      haptic('light');
+      toast('Не хватает ' + fmt(p - state.coins) + ' 🪙');
+      return;
+    }
+
+    state.coins -= p;
+    state[up.id] += 1;
+    haptic('medium');
+    save();
+    render();
+    toast(up.icon + ' ' + up.name + ' → ур. ' + state[up.id]);
+  }
+
+  // ---------- тап ----------
+
+  function haptic(kind) {
+    if (!tg || !tg.HapticFeedback) return;
+    try {
+      if (kind === 'medium') tg.HapticFeedback.impactOccurred('medium');
+      else tg.HapticFeedback.impactOccurred('light');
+    } catch (e) {}
+  }
+
+  function spawnFloat(x, y, text) {
+    var s = document.createElement('span');
+    s.className = 'float';
+    s.textContent = text;
+    s.style.left = x + 'px';
+    s.style.top = y + 'px';
+    s.style.fontSize = (18 + Math.random() * 6) + 'px';
+    elFx.appendChild(s);
+    setTimeout(function () {
+      if (s.parentNode) s.parentNode.removeChild(s);
+    }, 850);
+  }
+
+  function onTap(ev) {
+    var gain = tapValue();
+    state.coins += gain;
+    state.earnedTotal += gain;
+    state.tapsTotal += 1;
+
+    var x, y;
+    if (ev && ev.touches && ev.touches.length) {
+      x = ev.touches[0].clientX;
+      y = ev.touches[0].clientY;
+    } else if (ev && typeof ev.clientX === 'number' && (ev.clientX || ev.clientY)) {
+      x = ev.clientX;
+      y = ev.clientY;
+    } else {
+      var r = btnTap.getBoundingClientRect();
+      x = r.left + r.width / 2;
+      y = r.top + r.height / 2;
+    }
+
+    spawnFloat(x, y - 10, '+' + fmt(gain));
+    haptic('light');
+    render();
+    scheduleSave();
+  }
+
+  btnTap.addEventListener('pointerdown', function (ev) {
+    if (ev.button !== undefined && ev.button !== 0 && ev.pointerType === 'mouse') return;
+    ev.preventDefault();
+    btnTap.classList.add('pressed');
+    onTap(ev);
+  });
+
+  function releasePress() {
+    btnTap.classList.remove('pressed');
+  }
+  btnTap.addEventListener('pointerup', releasePress);
+  btnTap.addEventListener('pointercancel', releasePress);
+  btnTap.addEventListener('pointerleave', releasePress);
+  btnTap.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
+
+  // ---------- тост ----------
+
+  var toastTimer = null;
+  function toast(msg) {
+    elToast.textContent = msg;
+    elToast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      elToast.classList.remove('show');
+    }, 1800);
+  }
+
+  // ---------- цикл ----------
+
+  var saveScheduled = false;
+  function scheduleSave() {
+    if (saveScheduled) return;
+    saveScheduled = true;
+    setTimeout(function () {
+      saveScheduled = false;
+      save();
+    }, 1200);
+  }
+
+  var lastTick = Date.now();
+
+  function tick() {
+    var now = Date.now();
+    var dt = Math.min((now - lastTick) / 1000, 5);
+    lastTick = now;
+
+    var inc = perSec() * dt;
+    if (inc > 0) {
+      state.coins += inc;
+      state.earnedTotal += inc;
+    }
+    render();
+  }
+
+  function bindHello() {
+    var name = '';
+    try {
+      if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        name = tg.initDataUnsafe.user.first_name || tg.initDataUnsafe.user.username || '';
+      }
+    } catch (e) {}
+    if (name) {
+      elHello.innerHTML = '';
+      elHello.appendChild(document.createTextNode('Привет, '));
+      var b = document.createElement('b');
+      b.textContent = name + '!';
+      elHello.appendChild(b);
+    }
+  }
+
+  btnReset.addEventListener('click', function () {
+    if (!window.confirm('Точно сбросить весь прогресс?')) return;
+    state.coins = 0;
+    state.power = 0;
+    state.factory = 0;
+    state.sneakers = 0;
+    state.tapsTotal = 0;
+    state.earnedTotal = 0;
+    save();
+    render();
+    toast('Прогресс сброшен 🧹');
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) save();
+    else lastTick = Date.now();
+  });
+
+  window.addEventListener('beforeunload', save);
+
+  // ---------- старт ----------
+
+  load();
+  buildShop();
+  bindHello();
+
+  var offline = applyOffline();
+  render();
+
+  if (offline > 0) {
+    setTimeout(function () {
+      toast('Пока тебя не было: +' + fmt(offline) + ' 🪙');
+    }, 500);
+  }
+
+  setInterval(tick, 200);
+  setInterval(save, 5000);
+})();
+</script>
+</body>
+</html>
