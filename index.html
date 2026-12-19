@@ -276,6 +276,164 @@
     color: var(--gold);
   }
 
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin: 18px 0 12px;
+    padding: 4px;
+    border-radius: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+
+  .tab {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background .15s ease, color .15s ease;
+  }
+
+  .tab.active {
+    background: rgba(124, 255, 178, .14);
+    color: var(--mint);
+  }
+
+  .hidden { display: none !important; }
+
+  /* ---------- коллекция ---------- */
+  .coll-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 2px 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .gcard {
+    position: relative;
+    border-radius: 18px;
+    padding: 12px 10px 10px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .gcard .glow {
+    position: absolute;
+    inset: -40% -20% auto -20%;
+    height: 120px;
+    border-radius: 50%;
+    filter: blur(28px);
+    opacity: .35;
+    pointer-events: none;
+  }
+
+  .r-common .glow { background: #9fb3b0; }
+  .r-rare .glow { background: #4ea8ff; }
+  .r-epic .glow { background: #b06bff; }
+  .r-legend .glow { background: #ffd166; }
+  .r-mythic .glow { background: #ff5fa2; }
+
+  .r-rare { border-color: rgba(78, 168, 255, .35); }
+  .r-epic { border-color: rgba(176, 107, 255, .40); }
+  .r-legend { border-color: rgba(255, 209, 102, .45); }
+  .r-mythic { border-color: rgba(255, 95, 162, .50); }
+
+  .gcard .gicon {
+    position: relative;
+    font-size: 40px;
+    line-height: 1;
+    margin: 4px 0 8px;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .4));
+  }
+
+  .gcard .gname {
+    position: relative;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.25;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gcard .gry {
+    position: relative;
+    margin-top: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--card-strong);
+  }
+
+  .r-common .gry { color: #b8c7c4; }
+  .r-rare .gry { color: #7cc0ff; }
+  .r-epic .gry { color: #c79bff; }
+  .r-legend .gry { color: var(--gold); }
+  .r-mythic .gry { color: #ff8dbc; }
+
+  .gcard .gown {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: rgba(124, 255, 178, .16);
+    border: 1px solid rgba(124, 255, 178, .35);
+    color: var(--mint);
+  }
+
+  .gcard .gbuy {
+    position: relative;
+    width: 100%;
+    margin-top: 10px;
+    border: 0;
+    border-radius: 12px;
+    padding: 9px 6px;
+    font-weight: 800;
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    touch-action: manipulation;
+    background: linear-gradient(180deg, #8dffbf, #5be39a);
+    color: #06351f;
+    box-shadow: 0 5px 16px rgba(91, 227, 154, .18);
+    transition: transform .08s ease;
+  }
+
+  .gcard .gbuy:active { transform: scale(.96); }
+
+  .gcard .gbuy.off {
+    background: var(--card-strong);
+    color: var(--muted);
+    box-shadow: none;
+    opacity: .8;
+  }
+
   .footer {
     margin-top: 24px;
     display: flex;
@@ -371,12 +529,30 @@
     </div>
   </section>
 
-  <div class="section-title">
-    <h2>Магазин улучшений</h2>
-    <span>тапай → покупай</span>
+  <div class="tabs">
+    <button class="tab active" id="tabShop" type="button">🛠 Улучшения</button>
+    <button class="tab" id="tabCollection" type="button">🎁 Коллекция</button>
   </div>
 
-  <section class="shop" id="shop"></section>
+  <div id="shopView">
+    <div class="section-title">
+      <h2>Магазин улучшений</h2>
+      <span>тапай → покупай</span>
+    </div>
+    <section class="shop" id="shop"></section>
+  </div>
+
+  <div id="collectionView" class="hidden">
+    <div class="section-title">
+      <h2>Коллекция тапков</h2>
+      <span>NFT-подарки 🪙</span>
+    </div>
+    <div class="coll-head">
+      <span id="collProgress">Собрано видов: 0 / 0</span>
+      <span>у каждого — свой номер</span>
+    </div>
+    <div class="grid" id="collection"></div>
+  </div>
 
   <div class="footer">
     <span>Тапок-кликер 🩴</span>
@@ -434,6 +610,17 @@
     }
   ];
 
+  var GIFTS = [
+    { id: 'classic', icon: '🩴', name: 'Классический тапок', rarity: 'Обычный', cls: 'r-common', price: 100 },
+    { id: 'sneaker', icon: '👟', name: 'Скоростной кроссовок', rarity: 'Обычный', cls: 'r-common', price: 150 },
+    { id: 'frozen', icon: '🥶', name: 'Замёрзший тапок', rarity: 'Редкий', cls: 'r-rare', price: 400 },
+    { id: 'flame', icon: '🔥', name: 'Горящий тапок', rarity: 'Редкий', cls: 'r-rare', price: 600 },
+    { id: 'ghost', icon: '💀', name: 'Тапок-призрак', rarity: 'Эпический', cls: 'r-epic', price: 1500 },
+    { id: 'royal', icon: '👑', name: 'Королевский тапок', rarity: 'Легендарный', cls: 'r-legend', price: 2500 },
+    { id: 'cat', icon: '🐱', name: 'Кот-тапок', rarity: 'Легендарный', cls: 'r-legend', price: 4000 },
+    { id: 'cosmic', icon: '🌌', name: 'Космический тапок', rarity: 'Мифический', cls: 'r-mythic', price: 15000 }
+  ];
+
   var state = {
     coins: 0,
     power: 0,
@@ -441,6 +628,7 @@
     sneakers: 0,
     tapsTotal: 0,
     earnedTotal: 0,
+    gifts: [],
     lastSeen: Date.now()
   };
 
@@ -458,6 +646,14 @@
           state.sneakers = num(d.sneakers, 0);
           state.tapsTotal = num(d.tapsTotal, 0);
           state.earnedTotal = num(d.earnedTotal, 0);
+          state.gifts = [];
+          if (Array.isArray(d.gifts)) {
+            d.gifts.forEach(function (g) {
+              if (g && typeof g.id === 'string' && isFinite(Number(g.n))) {
+                state.gifts.push({ id: g.id, n: Math.floor(Number(g.n)) });
+              }
+            });
+          }
         }
       }
     } catch (e) {}
@@ -537,8 +733,15 @@
   var elToast = document.getElementById('toast');
   var btnTap = document.getElementById('tapBtn');
   var btnReset = document.getElementById('resetBtn');
+  var elCollection = document.getElementById('collection');
+  var elCollProgress = document.getElementById('collProgress');
+  var tabShop = document.getElementById('tabShop');
+  var tabCollection = document.getElementById('tabCollection');
+  var shopView = document.getElementById('shopView');
+  var collectionView = document.getElementById('collectionView');
 
   var cards = {};
+  var giftCards = {};
 
   function buildShop() {
     UPGRADES.forEach(function (up) {
@@ -585,6 +788,76 @@
     });
   }
 
+  function pad3(n) {
+    return ('00' + n).slice(-3);
+  }
+
+  function buildCollection() {
+    GIFTS.forEach(function (gift) {
+      var card = document.createElement('div');
+      card.className = 'gcard ' + gift.cls;
+
+      var glow = document.createElement('div');
+      glow.className = 'glow';
+      card.appendChild(glow);
+
+      var own = document.createElement('div');
+      own.className = 'gown hidden';
+      own.textContent = '×0';
+      card.appendChild(own);
+
+      var ic = document.createElement('div');
+      ic.className = 'gicon';
+      ic.textContent = gift.icon;
+
+      var nm = document.createElement('div');
+      nm.className = 'gname';
+      nm.textContent = gift.name;
+
+      var ry = document.createElement('div');
+      ry.className = 'gry';
+      ry.textContent = gift.rarity;
+
+      var btn = document.createElement('button');
+      btn.className = 'gbuy';
+      btn.type = 'button';
+      btn.textContent = fmt(gift.price) + ' 🪙';
+      btn.addEventListener('click', function () {
+        buyGift(gift.id);
+      });
+
+      card.appendChild(ic);
+      card.appendChild(nm);
+      card.appendChild(ry);
+      card.appendChild(btn);
+
+      elCollection.appendChild(card);
+      giftCards[gift.id] = { own: own, buy: btn, gift: gift };
+    });
+  }
+
+  function buyGift(id) {
+    var gift = null;
+    for (var i = 0; i < GIFTS.length; i++) {
+      if (GIFTS[i].id === id) gift = GIFTS[i];
+    }
+    if (!gift) return;
+
+    if (state.coins < gift.price) {
+      haptic('light');
+      toast('Не хватает ' + fmt(gift.price - state.coins) + ' 🪙');
+      return;
+    }
+
+    state.coins -= gift.price;
+    var serial = 1 + Math.floor(Math.random() * 999);
+    state.gifts.push({ id: id, n: serial });
+    haptic('medium');
+    save();
+    render();
+    toast('🎉 ' + gift.icon + ' ' + gift.name + ' #' + pad3(serial));
+  }
+
   function render() {
     elCoins.textContent = fmt(state.coins);
     elPerSec.textContent = '+' + fmt(perSec()) + ' монет в секунду';
@@ -606,7 +879,46 @@
         c.buy.className = state.coins >= p ? 'buy' : 'buy off';
       }
     });
+
+    var kinds = {};
+    for (var i = 0; i < state.gifts.length; i++) {
+      kinds[state.gifts[i].id] = true;
+    }
+    var kindCount = 0;
+    for (var k in kinds) {
+      if (kinds.hasOwnProperty(k)) kindCount++;
+    }
+    if (elCollProgress) {
+      elCollProgress.textContent = 'Собрано видов: ' + kindCount + ' / ' + GIFTS.length;
+    }
+
+    GIFTS.forEach(function (gift) {
+      var gc = giftCards[gift.id];
+      if (!gc) return;
+      var cnt = 0;
+      for (var j = 0; j < state.gifts.length; j++) {
+        if (state.gifts[j].id === gift.id) cnt++;
+      }
+      if (cnt > 0) {
+        gc.own.classList.remove('hidden');
+        gc.own.textContent = '×' + cnt;
+      } else {
+        gc.own.classList.add('hidden');
+      }
+      gc.buy.className = state.coins >= gift.price ? 'gbuy' : 'gbuy off';
+    });
   }
+
+  function switchTab(which) {
+    var shop = which === 'shop';
+    tabShop.classList.toggle('active', shop);
+    tabCollection.classList.toggle('active', !shop);
+    shopView.classList.toggle('hidden', !shop);
+    collectionView.classList.toggle('hidden', shop);
+  }
+
+  tabShop.addEventListener('click', function () { switchTab('shop'); });
+  tabCollection.addEventListener('click', function () { switchTab('collection'); });
 
   function buy(id) {
     var up = null;
@@ -761,6 +1073,7 @@
     state.sneakers = 0;
     state.tapsTotal = 0;
     state.earnedTotal = 0;
+    state.gifts = [];
     save();
     render();
     toast('Прогресс сброшен 🧹');
@@ -777,6 +1090,7 @@
 
   load();
   buildShop();
+  buildCollection();
   bindHello();
 
   var offline = applyOffline();
