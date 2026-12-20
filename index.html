@@ -1013,6 +1013,304 @@
 
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+  /* ===== v6: Material You × Liquid Glass ===== */
+  :root {
+    --bg: #0a0f14;
+    --bg2: #11171f;
+    --card: rgba(255, 255, 255, .065);
+    --card-strong: rgba(255, 255, 255, .11);
+    --line: rgba(255, 255, 255, .14);
+    --text: #eaf4ef;
+    --muted: #97a7aa;
+    --mint: #8ff0c0;
+    --mint-dark: #2a7d5b;
+    --gold: #ffd88a;
+    --pink: #ffb1c8;
+    --glass: linear-gradient(135deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .055) 42%, rgba(255, 255, 255, .028));
+    --glass-rim: inset 0 1px 0 rgba(255, 255, 255, .30), inset 0 -1px 0 rgba(255, 255, 255, .05);
+    --shadow: 0 14px 34px rgba(0, 0, 0, .30);
+  }
+
+  body {
+    background:
+      radial-gradient(900px 620px at 12% -8%, rgba(143, 240, 192, .25), transparent 62%),
+      radial-gradient(800px 620px at 108% 14%, rgba(208, 188, 255, .22), transparent 62%),
+      radial-gradient(700px 520px at 50% 108%, rgba(255, 177, 200, .14), transparent 62%),
+      linear-gradient(180deg, #0a0f14 0%, #0e141b 55%, #11161e 100%);
+  }
+
+  .app { padding-left: 14px; padding-right: 14px; }
+
+  .hi { font-size: 14.5px; }
+
+  .rank {
+    font-size: 11.5px;
+    padding: 4px 11px;
+    background: var(--glass);
+    border: 1px solid var(--line);
+    box-shadow: var(--glass-rim);
+  }
+  .rk-1 { color: #c5d3d0; }
+  .rk-2 { color: #a9d8ff; border-color: rgba(124, 196, 255, .42); }
+  .rk-3 { color: var(--mint); border-color: rgba(143, 240, 192, .42); }
+  .rk-4 { color: #d0bcff; border-color: rgba(208, 188, 255, .45); }
+  .rk-5 { color: var(--gold); border-color: rgba(255, 216, 138, .50); }
+  .rk-6 { color: var(--pink); border-color: rgba(255, 177, 200, .55); }
+  .rk-dev {
+    color: #052a1c;
+    background: linear-gradient(135deg, #b9ffdb, #6fe6ad);
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(111, 230, 173, .25);
+  }
+  .rk-codev {
+    color: #06233d;
+    background: linear-gradient(135deg, #b7e4ff, #6fb9ff);
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(111, 185, 255, .25);
+  }
+
+  .wallet {
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--glass);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow), var(--glass-rim);
+    font-size: 19px;
+  }
+
+  .per-sec {
+    background: rgba(143, 240, 192, .10);
+    border: 1px solid rgba(143, 240, 192, .25);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
+    padding: 6px 14px;
+  }
+
+  .tap-btn {
+    width: clamp(200px, 58vw, 240px);
+    height: clamp(200px, 58vw, 240px);
+    border: 1px solid rgba(255, 255, 255, .26);
+    background:
+      radial-gradient(circle at 32% 24%, rgba(255, 255, 255, .38), rgba(255, 255, 255, .07) 36%, transparent 58%),
+      radial-gradient(circle at 74% 78%, rgba(208, 188, 255, .34), transparent 56%),
+      radial-gradient(circle at 50% 50%, rgba(143, 240, 192, .20), rgba(143, 240, 192, .03) 70%);
+    box-shadow:
+      0 0 0 10px rgba(143, 240, 192, .07),
+      0 22px 54px rgba(0, 0, 0, .40),
+      0 0 80px rgba(143, 240, 192, .20),
+      inset 0 2px 2px rgba(255, 255, 255, .34),
+      inset 0 -22px 42px rgba(0, 0, 0, .22);
+  }
+  .tap-btn:active,
+  .tap-btn.pressed {
+    box-shadow:
+      0 0 0 14px rgba(143, 240, 192, .10),
+      0 26px 64px rgba(0, 0, 0, .44),
+      0 0 100px rgba(143, 240, 192, .32),
+      inset 0 2px 2px rgba(255, 255, 255, .40),
+      inset 0 -22px 42px rgba(0, 0, 0, .24);
+  }
+
+  .chip {
+    background: var(--glass);
+    border: 1px solid var(--line);
+    box-shadow: var(--glass-rim);
+    padding: 8px 13px;
+  }
+
+  .section-title { align-items: center; margin: 20px 2px 10px; }
+  .section-title h2 { font-size: 18.5px; font-weight: 800; letter-spacing: -.01em; }
+  .section-title span {
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  .tabs {
+    border-radius: 24px;
+    background: var(--glass);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow), var(--glass-rim);
+    padding: 5px;
+    gap: 6px;
+  }
+  .tab {
+    border-radius: 999px;
+    font-size: 12.5px;
+    padding: 11px 8px;
+  }
+  .tab.active {
+    background: linear-gradient(135deg, rgba(143, 240, 192, .24), rgba(143, 240, 192, .10));
+    color: #c9ffe5;
+    box-shadow: inset 0 0 0 1px rgba(143, 240, 192, .35), inset 0 1px 0 rgba(255, 255, 255, .22);
+  }
+
+  .shop-pages {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 10px;
+  }
+  .page-btn {
+    flex: 1;
+    border: 1px solid var(--line);
+    background: var(--glass);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 11px 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background .15s ease, color .15s ease, transform .08s ease;
+    box-shadow: var(--glass-rim);
+    white-space: nowrap;
+  }
+  .page-btn:active { transform: scale(.97); }
+  .page-btn.active {
+    background: linear-gradient(135deg, rgba(143, 240, 192, .24), rgba(143, 240, 192, .10));
+    border-color: rgba(143, 240, 192, .42);
+    color: #c9ffe5;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22);
+  }
+
+  .up {
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow), var(--glass-rim);
+    padding: 13px;
+  }
+  .up .ic {
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05));
+    border: 1px solid var(--line);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22);
+  }
+  .up .lv {
+    background: rgba(143, 240, 192, .12);
+    border-color: rgba(143, 240, 192, .28);
+    padding: 2px 8px;
+  }
+
+  .buy, .gcard .gbuy, .case-open, .case-again {
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: linear-gradient(135deg, #b9ffdb, #76e9b2 55%, #78dfff);
+    color: #04291c;
+    box-shadow: 0 8px 22px rgba(111, 230, 173, .22), inset 0 1px 0 rgba(255, 255, 255, .55);
+  }
+  .buy { min-width: 86px; padding: 11px 14px; }
+  .buy.off, .gcard .gbuy.off, .case-open.off, .case-again.off {
+    background: var(--glass);
+    color: var(--muted);
+    box-shadow: var(--glass-rim);
+    border: 1px solid var(--line);
+    opacity: 1;
+  }
+  .buy.max {
+    background: var(--glass);
+    color: var(--gold);
+    border: 1px solid rgba(255, 216, 138, .35);
+    box-shadow: var(--glass-rim);
+    opacity: 1;
+  }
+
+  .gcard {
+    border-radius: 26px;
+    box-shadow: var(--shadow), var(--glass-rim);
+  }
+  .gcard:not(.r-secret) { background: var(--glass); }
+  .gcard.r-secret {
+    background:
+      linear-gradient(135deg, rgba(255, 177, 200, .16), rgba(255, 216, 138, .12), rgba(143, 240, 192, .12), rgba(208, 188, 255, .16));
+    background-size: 300% 300%;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .30);
+  }
+  .gcard .gicon { height: 106px; }
+
+  .inv-item {
+    border-radius: 20px;
+    background: var(--glass);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .22), var(--glass-rim);
+  }
+  .inv-item.r-secret {
+    background:
+      linear-gradient(135deg, rgba(255, 177, 200, .14), rgba(255, 216, 138, .10), rgba(143, 240, 192, .10), rgba(208, 188, 255, .14));
+  }
+  .inv-art {
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04));
+    border: 1px solid var(--line);
+  }
+
+  .sort-btn {
+    background: var(--glass);
+    border: 1px solid var(--line);
+    box-shadow: var(--glass-rim);
+    padding: 8px 6px;
+  }
+  .sort-btn.active {
+    background: linear-gradient(135deg, rgba(143, 240, 192, .24), rgba(143, 240, 192, .10));
+    border-color: rgba(143, 240, 192, .42);
+    color: #c9ffe5;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22);
+  }
+
+  .case-card {
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    box-shadow: var(--shadow), var(--glass-rim);
+    padding: 13px;
+  }
+  .case-ic {
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05));
+    border: 1px solid var(--line);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22);
+  }
+  .case-open { min-width: 92px; padding: 11px 12px; }
+
+  .case-modal { background: rgba(4, 7, 11, .64); }
+  .case-pop {
+    border-radius: 32px;
+    background-color: rgba(18, 26, 34, .72);
+    background-image: linear-gradient(145deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .06) 38%, rgba(18, 26, 34, .86) 70%);
+    border: 1px solid rgba(255, 255, 255, .22);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .35);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    backdrop-filter: blur(22px) saturate(160%);
+  }
+  .case-pop .case-again { font-size: 12.5px; padding-left: 6px; padding-right: 6px; }
+  .case-pop .case-close { font-size: 12.5px; padding-left: 6px; padding-right: 6px; }
+  .case-pop .gry { background: rgba(255, 255, 255, .10); }
+  .case-pop-btns button { border-radius: 999px; }
+  .case-close {
+    background: var(--glass);
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), inset 0 1px 0 rgba(255, 255, 255, .22);
+  }
+
+  .toast {
+    border-radius: 999px;
+    background: rgba(20, 28, 37, .78);
+    border: 1px solid rgba(255, 255, 255, .20);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .25);
+  }
+  .reset {
+    background: var(--glass);
+    border: 1px solid var(--line);
+    box-shadow: var(--glass-rim);
+    border-radius: 999px;
+    color: var(--muted);
+  }
+  .footer { margin-top: 22px; }
+
   @media (prefers-reduced-motion: reduce) {
     .float, .toast, .tap-btn, .slipper,
     .gart, .charm, .spark, .gart-wrap::before, .r-secret,
@@ -1061,6 +1359,10 @@
       <h2>Магазин улучшений</h2>
       <span>тапай → покупай</span>
     </div>
+    <div class="shop-pages" id="shopPages">
+      <button class="page-btn active" data-page="0" type="button">🩴 База</button>
+      <button class="page-btn" data-page="1" type="button">🚀 Продвинутые</button>
+    </div>
     <section class="shop" id="shop"></section>
   </div>
 
@@ -1101,7 +1403,7 @@
   </div>
 
   <div class="footer">
-    <span>Тапок-кликер 🩴 · v5</span>
+    <span>Тапок-кликер 🩴 · v6</span>
     <button class="reset" id="resetBtn">Сбросить прогресс</button>
   </div>
 </div>
@@ -1211,6 +1513,66 @@
       base: 25000,
       growth: 3.2,
       max: 10
+    },
+    {
+      id: 'neuro',
+      icon: '🧠',
+      name: 'Нейро-связь',
+      desc: '×1.5 ко всему доходу',
+      base: 120000,
+      growth: 3.4,
+      max: 10,
+      page: 1
+    },
+    {
+      id: 'glove',
+      icon: '🧤',
+      name: 'Перчатка тапкера',
+      desc: '×2 к силе тапа',
+      base: 300000,
+      growth: 4,
+      max: 5,
+      page: 1
+    },
+    {
+      id: 'drone',
+      icon: '🛰️',
+      name: 'Дрон-курьер',
+      desc: '×2 к доходу фабрики',
+      base: 800000,
+      growth: 3.8,
+      max: 10,
+      page: 1
+    },
+    {
+      id: 'clone',
+      icon: '🧬',
+      name: 'Клон-тапок',
+      desc: '×2 к доходу роботов',
+      base: 600000,
+      growth: 3.6,
+      max: 10,
+      page: 1
+    },
+    {
+      id: 'dark',
+      icon: '🌌',
+      name: 'Тёмная материя',
+      desc: '×3 ко всему доходу',
+      base: 5000000,
+      growth: 6,
+      max: 5,
+      page: 1
+    },
+    {
+      id: 'vibe',
+      icon: '🎧',
+      name: 'Вайб-режим',
+      desc: '×2 ко всему доходу',
+      base: 20000000,
+      growth: 5,
+      max: 5,
+      page: 1
     }
   ];
 
@@ -1311,6 +1673,16 @@
       id: 'divine', icon: '👑', name: 'Божественный кейс', price: 300000,
       desc: 'Только божественные подарки, шанс 6% на Аниме-тянку',
       pool: [['alien', 28], ['dragon', 24], ['oracle', 18], ['planet', 14], ['allseer', 10], ['anime', 6]]
+    },
+    {
+      id: 'vibe', icon: '🎀', name: 'Кейс вайбкодера', price: 1000000,
+      desc: 'Только божественные, шанс 25% на Аниме-тянку',
+      pool: [['alien', 10], ['dragon', 12], ['oracle', 13], ['planet', 15], ['allseer', 25], ['anime', 25]]
+    },
+    {
+      id: 'secret', icon: '❓', name: 'Кейс «???»', price: 90000000,
+      desc: '50/50: Бог тапков или Истинный вайбкодер',
+      pool: [['god', 50], ['vaibcoder', 50]]
     }
   ];
   var CASE_BY_ID = {};
@@ -1334,6 +1706,12 @@
     clock: 0,
     gold: 0,
     empire: 0,
+    neuro: 0,
+    glove: 0,
+    drone: 0,
+    clone: 0,
+    dark: 0,
+    vibe: 0,
     tapsTotal: 0,
     earnedTotal: 0,
     gifts: [],
@@ -1359,6 +1737,12 @@
           state.clock = num(d.clock, 0);
           state.gold = num(d.gold, 0);
           state.empire = num(d.empire, 0);
+          state.neuro = num(d.neuro, 0);
+          state.glove = num(d.glove, 0);
+          state.drone = num(d.drone, 0);
+          state.clone = num(d.clone, 0);
+          state.dark = num(d.dark, 0);
+          state.vibe = num(d.vibe, 0);
           state.tapsTotal = num(d.tapsTotal, 0);
           state.earnedTotal = num(d.earnedTotal, 0);
           state.gifts = [];
@@ -1412,6 +1796,7 @@
       c: Math.round(state.coins * 100) / 100,
       p: state.power, f: state.factory, r: state.robot,
       sn: state.sneakers, cl: state.clock, gd: state.gold, em: state.empire,
+      ne: state.neuro, gl: state.glove, dr: state.drone, cn: state.clone, dk: state.dark, vb: state.vibe,
       tt: Math.floor(state.tapsTotal), et: Math.round(state.earnedTotal),
       g: gifts,
       ls: state.lastSeen
@@ -1430,6 +1815,12 @@
       state.clock = num(d.cl, 0);
       state.gold = num(d.gd, 0);
       state.empire = num(d.em, 0);
+      state.neuro = num(d.ne, 0);
+      state.glove = num(d.gl, 0);
+      state.drone = num(d.dr, 0);
+      state.clone = num(d.cn, 0);
+      state.dark = num(d.dk, 0);
+      state.vibe = num(d.vb, 0);
       state.tapsTotal = num(d.tt, 0);
       state.earnedTotal = num(d.et, 0);
       state.gifts = [];
@@ -1487,15 +1878,21 @@
   // ---------- экономика ----------
 
   function mult() {
-    return (1 + 0.15 * state.sneakers) * Math.pow(1.25, state.gold) * Math.pow(2, state.empire);
+    return (1 + 0.15 * state.sneakers) *
+      Math.pow(1.25, state.gold) *
+      Math.pow(2, state.empire) *
+      Math.pow(1.5, state.neuro) *
+      Math.pow(3, state.dark) *
+      Math.pow(2, state.vibe);
   }
 
   function tapValue() {
-    return Math.max(1, Math.floor((1 + state.power) * mult()));
+    return Math.max(1, Math.floor((1 + state.power) * Math.pow(2, state.glove) * mult()));
   }
 
   function perSec() {
-    return (state.factory + state.robot * 0.5 * (1 + state.power)) * mult();
+    return (state.factory * Math.pow(2, state.drone) +
+      state.robot * 0.5 * (1 + state.power) * Math.pow(2, state.clone)) * mult();
   }
 
   function priceOf(up) {
@@ -1536,6 +1933,8 @@
   var elEarned = document.getElementById('earnedTotal');
   var elHello = document.getElementById('hello');
   var elRank = document.getElementById('rankBadge');
+  var shopPages = document.getElementById('shopPages');
+  var shopPage = 0;
   var elShop = document.getElementById('shop');
   var elFx = document.getElementById('fx');
   var elToast = document.getElementById('toast');
@@ -1574,8 +1973,9 @@
 
   function buildShop() {
     UPGRADES.forEach(function (up) {
+      var pg = up.page === 1 ? 1 : 0;
       var card = document.createElement('div');
-      card.className = 'up';
+      card.className = pg === shopPage ? 'up' : 'up hidden';
 
       var ic = document.createElement('div');
       ic.className = 'ic';
@@ -1613,9 +2013,30 @@
 
       elShop.appendChild(card);
 
-      cards[up.id] = { lv: lv, buy: btn, up: up };
+      cards[up.id] = { lv: lv, buy: btn, up: up, card: card, page: pg };
     });
   }
+
+  function switchShopPage(p) {
+    shopPage = p === 1 ? 1 : 0;
+    var btns = shopPages.querySelectorAll('.page-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle('active', Number(btns[i].getAttribute('data-page')) === shopPage);
+    }
+    for (var u = 0; u < UPGRADES.length; u++) {
+      var c = cards[UPGRADES[u].id];
+      if (!c) continue;
+      c.card.classList.toggle('hidden', c.page !== shopPage);
+    }
+  }
+
+  shopPages.addEventListener('click', function (ev) {
+    var b = ev.target;
+    while (b && b !== shopPages && !b.getAttribute('data-page')) b = b.parentNode;
+    if (!b || b === shopPages) return;
+    switchShopPage(Number(b.getAttribute('data-page')));
+    haptic('light');
+  });
 
   function pad3(n) {
     return ('00' + n).slice(-3);
@@ -2284,6 +2705,12 @@
     state.clock = 0;
     state.gold = 0;
     state.empire = 0;
+    state.neuro = 0;
+    state.glove = 0;
+    state.drone = 0;
+    state.clone = 0;
+    state.dark = 0;
+    state.vibe = 0;
     state.tapsTotal = 0;
     state.earnedTotal = 0;
     state.gifts = [];
